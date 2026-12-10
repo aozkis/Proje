@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TÜBİTAK - MEB Proje Tanıtım Portalı</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        corporate: {
+                            navy: '#0f294a',     // Kurumsal Koyu Lacivert
+                            blue: '#1e40af',     // Vurgu Mavi
+                            red: '#c8102e',      // MEB / TÜBİTAK Kırmızısı
+                            crimson: '#991b1b',  // Bordo Vurgu
+                            light: '#f8fafc',    // Açık Zemin
+                            surface: '#ffffff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Özel Kaydırma Çubuğu ve İnce Animasyonlar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-corporate-red selection:text-white">
+
+    <!-- Bildirim (Toast) Alanı -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- BÖLÜM 1: ANA TANITIM SİTESİ GÖRÜNÜMÜ (PUBLIC VIEW)                    -->
+    <!-- ===================================================================== -->
+    <div id="public-view" class="min-h-screen flex flex-col">
+        
+        <!-- Üst Bilgi Şeridi (Kurumsal Bar) -->
+        <div class="bg-corporate-navy text-slate-200 text-xs py-2 px-4 border-b border-slate-700/60">
+            <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5 font-medium text-white">
+                        <span class="w-2 h-2 rounded-full bg-corporate-red"></span>
+                        T.C. Millî Eğitim Bakanlığı & TÜBİTAK Bilim ve Toplum Destekleme Programı
+                    </span>
+                </div>
+                <div class="hidden sm:flex items-center gap-4 text-slate-300">
+                    <span id="top-school-name">Atatürk Fen ve Teknoloji Lisesi</span>
+                    <span>•</span>
+                    <span id="top-project-code">Proje No: 124B406</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ana Navigasyon (Navbar) -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo & Proje Başlığı -->
+                    <a href="#" class="flex items-center gap-3.5 group">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-corporate-navy to-blue-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-3.5 h-3.5 bg-corporate-red rounded-bl-lg"></div>
+                            <i data-lucide="atom" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span id="nav-project-short" class="font-bold text-corporate-navy text-base sm:text-lg leading-tight tracking-tight">
+                                TÜBİTAK 4006 Bilim Fuarı
+                            </span>
+                            <span id="nav-project-sub" class="text-xs text-slate-500 font-medium">
+                                Geleceğin Teknolojileri & Sürdürülebilirlik
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Masaüstü Menü Linkleri -->
+                    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                        <a href="#hakkinda" class="hover:text-corporate-navy transition-colors">Proje Hakkında</a>
+                        <a href="#amac-hedefler" class="hover:text-corporate-navy transition-colors">Amaç & Hedefler</a>
+                        <a href="#etkinlikler" class="hover:text-corporate-navy transition-colors">Etkinlikler & Duyurular</a>
+                        <a href="#ekip" class="hover:text-corporate-navy transition-colors">Proje Ekibi</a>
+                        <a href="#iletisim" class="hover:text-corporate-navy transition-colors">İletişim</a>
+                    </nav>
+
+                    <!-- Sağ Aksiyonlar -->
+                    <div class="flex items-center gap-3">
+                        <button onclick="openAdminPortal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-corporate-navy bg-slate-100 hover:bg-corporate-navy hover:text-white border border-slate-200 transition-all shadow-sm cursor-pointer">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-corporate-red"></i>
+                            <span>Yönetim Paneli</span>
+                        </button>
+                        
+                        <!-- Mobil Menü Butonu -->
+                        <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100">
+                            <i data-lucide="menu" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobil Açılır Menü -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+                <a href="#hakkinda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Proje Hakkında</a>
+                <a href="#amac-hedefler" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Amaç & Hedefler</a>
+                <a href="#etkinlikler" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Etkinlikler & Duyurular</a>
+                <a href="#ekip" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Proje Ekibi</a>
+                <a href="#iletisim" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">İletişim</a>
+            </div>
+        </header>
+
+        <!-- Hero (Giriş) Bölümü -->
+        <section class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-corporate-navy to-slate-900 text-white py-20 lg:py-28">
+            <!-- Dekoratif Arka Plan Desenleri -->
+            <div class="absolute inset-0 opacity-10">
+                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+                </svg>
+            </div>
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-corporate-red/20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-8 space-y-6">
+                        <!-- Rozet -->
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium text-slate-100">
+                            <span class="px-2 py-0.5 rounded-full bg-corporate-red text-white font-bold text-[11px] tracking-wider uppercase">TÜBİTAK Destekli</span>
+                            <span>MEB Bilim ve Teknoloji Uygulamaları</span>
+                        </div>
+
+                        <!-- Ana Başlık -->
+                        <h1 id="hero-title" class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.15] text-white">
+                            Geleceğin Yeşil Teknolojileri ve Yapay Zekâ Uygulamaları
+                        </h1>
+
+                        <!-- Kısa Özet -->
+                        <p id="hero-description" class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                            Öğrencilerimizin bilimsel araştırma süreçlerini deneyimlemelerini, yenilikçi çözümler üretmelerini ve STEM alanlarında yetkinlik kazanmalarını hedefleyen TÜBİTAK destekli okul projemize hoş geldiniz.
+                        </p>
+
+                        <!-- Aksiyon Butonları -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#hakkinda" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-corporate-red hover:bg-red-700 text-white font-semibold text-sm transition-all shadow-lg shadow-red-950/40">
+                                <span>Projeyi İncele</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#etkinlikler" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition-all backdrop-blur-sm">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                <span>Duyurulara Göz At</span>
+                            </a>
+                        </div>
+
+                        <!-- Kurumsal Destekçi Rozetleri -->
+                        <div class="pt-6 border-t border-white/10 flex flex-wrap items-center gap-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center border border-white/15">
+                                    <i data-lucide="landmark" class="w-5 h-5 text-red-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Yürütücü Kurum</div>
+                                    <div class="text-sm font-semibold text-white">T.C. Millî Eğitim Bakanlığı</div>
+                                </div>
+                            </div>
+                            <div class="hidden sm:block h-8 w-px bg-white/15"></div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center border border-white/15">
+                                    <i data-lucide="award" class="w-5 h-5 text-blue-300"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Destekleyen Kuruluş</div>
+                                    <div class="text-sm font-semibold text-white">TÜBİTAK Bilim ve Toplum</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Bilgi Kartı -->
+                    <div class="lg:col-span-4">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Proje Künyesi</span>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300 bg-emerald-500/20 px-2.5 py-1 rounded-full">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    Aktif Yürütülüyor
+                                </span>
+                            </div>
+                            <div class="space-y-3.5 text-sm">
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-400">Destek Programı:</span>
+                                    <span id="card-program" class="font-semibold text-white text-right">TÜBİTAK 4006 / 4004</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-400">Uygulama Okulu:</span>
+                                    <span id="card-school" class="font-semibold text-white text-right">Atatürk Fen ve Teknoloji Lisesi</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-400">Proje Dönemi:</span>
+                                    <span id="card-period" class="font-semibold text-white text-right">2025 - 2026 Eğitim Yılı</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-400">Tematik Alan:</span>
+                                    <span id="card-theme" class="font-semibold text-white text-right">Yapay Zekâ & Ekoloji</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İstatistik Şeridi (Yönetim Panelinden Dinamik) -->
+        <section class="relative -mt-8 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200/80 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-corporate-navy flex items-center justify-center shrink-0">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div id="stat-students" class="text-2xl sm:text-3xl font-extrabold text-corporate-navy">120</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500">Katılımcı Öğrenci</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200/80 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-red-50 text-corporate-red flex items-center justify-center shrink-0">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div id="stat-workshops" class="text-2xl sm:text-3xl font-extrabold text-corporate-navy">18</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500">Alt Proje & Atölye</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200/80 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div id="stat-teachers" class="text-2xl sm:text-3xl font-extrabold text-corporate-navy">14</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500">Danışman Öğretmen</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200/80 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div id="stat-duration" class="text-2xl sm:text-3xl font-extrabold text-corporate-navy">6 Ay</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500">Proje Süresi</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proje Hakkında & Amaçlar Bölümü -->
+        <section id="hakkinda" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Sol Açıklama -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-corporate-red">
+                        <span class="w-6 h-0.5 bg-corporate-red"></span>
+                        Proje Hakkında
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-corporate-navy leading-snug">
+                        Bilimsel Düşünme Becerilerini Uygulamalı Çalışmalarla Güçlendiriyoruz
+                    </h2>
+                    <div id="about-text" class="text-slate-600 leading-relaxed space-y-4 text-sm sm:text-base">
+                        Projemiz, Millî Eğitim Bakanlığı'na bağlı okullarımızda öğrenim gören öğrencilerin günlük yaşam problemlerine bilimsel yöntemlerle çözüm üretmelerini teşvik etmek amacıyla TÜBİTAK desteğiyle hayata geçirilmiştir. Öğrencilerimiz danışman öğretmenleri rehberliğinde hipotez kurma, veri toplama, prototip geliştirme ve bilimsel raporlama aşamalarını bizzat deneyimlemektedir.
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-corporate-navy text-white flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="target" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-corporate-navy text-sm sm:text-base">Temel Vizyonumuz</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                Araştıran, sorgulayan, takım çalışmasına yatkın ve millî teknoloji hamlesine katkı sunabilecek özgüvenli genç bilim insanları yetiştirmek.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Amaç ve Hedef Kartları -->
+                <div id="amac-hedefler" class="lg:col-span-6 grid sm:grid-cols-2 gap-5">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-corporate-navy flex items-center justify-center mb-4">
+                            <i data-lucide="microscope" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-corporate-navy text-base mb-2">Bilimsel Araştırma Kültürü</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Öğrencilere akademik araştırma etiği, literatür taraması ve deneysel gözlem yapma alışkanlığı kazandırmak.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-red-50 text-corporate-red flex items-center justify-center mb-4">
+                            <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-corporate-navy text-base mb-2">Yenilikçi Prototip Üretimi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Teorik ders bilgilerini robotik kodlama, yapay zekâ ve çevre dostu mühendislik tasarımlarıyla somut ürünlere dönüştürmek.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+                            <i data-lucide="users-round" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-corporate-navy text-base mb-2">Hedef Kitle & Kapsayıcılık</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Ortaokul ve lise düzeyindeki öğrenciler ile farklı branşlardaki öğretmenlerin disiplinlerarası iş birliğini artırmak.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+                            <i data-lucide="presentation" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-corporate-navy text-base mb-2">Bilim İletişimi ve Yaygın Etki</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Geliştirilen projeleri bilim fuarı, yerel sergiler ve dijital platformlar aracılığıyla toplumun tüm kesimleriyle paylaşmak.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Etkinlikler ve Duyurular Bölümü (Dinamik) -->
+        <section id="etkinlikler" class="py-20 bg-white border-y border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-corporate-red mb-2">
+                            <span class="w-6 h-0.5 bg-corporate-red"></span>
+                            Güncel Takvim
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-corporate-navy">Etkinlikler & Duyurular</h2>
+                    </div>
+                    <!-- Kategori Filtresi -->
+                    <div class="flex flex-wrap gap-2" id="event-filters">
+                        <button onclick="filterEvents('Tümü')" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-corporate-navy text-white transition-colors">Tümü</button>
+                        <button onclick="filterEvents('Atölye')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Atölye</button>
+                        <button onclick="filterEvents('Seminer')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Seminer</button>
+                        <button onclick="filterEvents('Duyuru')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Duyuru</button>
+                        <button onclick="filterEvents('Saha Çalışması')" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Saha Çalışması</button>
+                    </div>
+                </div>
+
+                <!-- Dinamik Etkinlik Kartları Alanı -->
+                <div id="events-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- JS ile doldurulacak -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Proje Ekibi Bölümü (Dinamik) -->
+        <section id="ekip" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-corporate-red mb-2">
+                    <span class="w-6 h-0.5 bg-corporate-red"></span>
+                    Akademik & Öğrenci Kadrosu
+                    <span class="w-6 h-0.5 bg-corporate-red"></span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-corporate-navy">Proje Ekibimiz</h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-3">
+                    Projemizin planlama, araştırma ve uygulama aşamalarında görev alan yürütücü, danışman öğretmen ve öğrenci temsilcilerimiz.
+                </p>
+            </div>
+
+            <!-- Dinamik Ekip Kartları Alanı -->
+            <div id="team-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- JS ile doldurulacak -->
+            </div>
+        </section>
+
+        <!-- İletişim Bölümü -->
+        <section id="iletisim" class="py-20 bg-slate-100 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden grid lg:grid-cols-12">
+                    <!-- Sol İletişim Bilgileri -->
+                    <div class="lg:col-span-5 bg-corporate-navy text-white p-8 sm:p-10 flex flex-col justify-between space-y-8">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-xs font-semibold tracking-wider uppercase text-slate-200">
+                                Bize Ulaşın
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-bold leading-tight">
+                                Proje Hakkında Soru ve Görüşleriniz İçin
+                            </h2>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Bilim fuarı ziyaret randevusu, iş birliği talepleri veya alt projelerimiz hakkında bilgi almak için iletişim formunu doldurabilirsiniz.
+                            </p>
+                        </div>
+
+                        <div class="space-y-5 text-sm">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                    <i data-lucide="building-2" class="w-5 h-5 text-red-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Kurum / Okul Adı</div>
+                                    <div id="contact-school" class="font-semibold text-white mt-0.5">Atatürk Fen ve Teknoloji Lisesi</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-red-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Adres</div>
+                                    <div id="contact-address" class="font-semibold text-white mt-0.5">Meram Eğitim Kampüsü, Bilim Sokak No: 42, Konya</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5 text-red-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Resmi E-Posta</div>
+                                    <div id="contact-email" class="font-semibold text-white mt-0.5">tubitak4006@meb.k12.tr</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ İletişim Formu -->
+                    <div class="lg:col-span-7 p-8 sm:p-10">
+                        <h3 class="text-xl font-bold text-corporate-navy mb-6">Mesaj Gönderin</h3>
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Adınız Soyadınız *</label>
+                                    <input type="text" id="msg-name" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-corporate-navy/20 focus:border-corporate-navy">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">E-Posta Adresiniz *</label>
+                                    <input type="email" id="msg-email" required placeholder="ornek@eposta.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-corporate-navy/20 focus:border-corporate-navy">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Konu *</label>
+                                <input type="text" id="msg-subject" required placeholder="Örn: Bilim Fuarı Ziyaret Talebi" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-corporate-navy/20 focus:border-corporate-navy">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Mesajınız *</label>
+                                <textarea id="msg-content" rows="4" required placeholder="Mesajınızı buraya yazabilirsiniz..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-corporate-navy/20 focus:border-corporate-navy"></textarea>
+                            </div>
+                            <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-corporate-navy hover:bg-blue-900 text-white font-semibold text-sm transition-colors shadow-sm cursor-pointer">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Mesajı Gönder</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alt Bilgi (Footer) -->
+        <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm">
+                <div class="flex items-center gap-2.5 text-slate-200 font-medium">
+                    <span class="w-2.5 h-2.5 rounded-full bg-corporate-red"></span>
+                    <span id="footer-project-name">TÜBİTAK 4006 Bilim Fuarı - MEB Proje Portalı</span>
+                </div>
+                <div class="text-center sm:text-right text-slate-400">
+                    © 2026 Tüm Hakları Saklıdır. Bu proje TÜBİTAK Bilim ve Toplum Programları kapsamında desteklenmektedir.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BÖLÜM 2: YÖNETİM PANELİ GİRİŞ EKRANI (LOGIN MODAL)                    -->
+    <!-- ===================================================================== -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-7 shadow-2xl border border-slate-200 fade-in relative">
+            <button onclick="closeLoginModal()" class="absolute top-5 right-5 p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-xl bg-corporate-navy text-white flex items-center justify-center mb-4 shadow-md">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+
+            <h3 class="text-xl font-bold text-corporate-navy">Proje Yönetim Paneli</h3>
+            <p class="text-sm text-slate-500 mt-1">
+                Proje içeriklerini, etkinlikleri ve ekip bilgilerini güncellemek için yönetici girişi yapın.
+            </p>
+
+            <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Yönetici Şifresi</label>
+                    <input type="password" id="admin-password-input" placeholder="Şifre: admin123" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-corporate-navy/20 focus:border-corporate-navy">
+                    <p id="login-error" class="hidden text-xs text-corporate-red font-medium mt-1.5">Hatalı şifre girdiniz. Lütfen tekrar deneyin.</p>
+                </div>
+
+                <div class="flex flex-col gap-2.5 pt-2">
+                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-corporate-navy hover:bg-blue-900 text-white font-semibold text-sm transition-colors shadow-sm cursor-pointer">
+                        Giriş Yap
+                    </button>
+                    <button type="button" onclick="quickDemoLogin()" class="w-full py-2.5 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-corporate-red font-semibold text-sm border border-red-200 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>Tek Tıkla Demo Girişi Yap (admin123)</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BÖLÜM 3: YÖNETİM PANELİ (ADMIN DASHBOARD VIEW)                        -->
+    <!-- ===================================================================== -->
+    <div id="admin-dashboard-view" class="hidden min-h-screen bg-slate-100 flex flex-col">
+        <!-- Admin Üst Bar -->
+        <header class="bg-corporate-navy text-white shadow-md sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-corporate-red flex items-center justify-center font-bold">
+                        <i data-lucide="sliders" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm sm:text-base block leading-none">TÜBİTAK - MEB Proje Yönetim Paneli</span>
+                        <span class="text-[11px] text-slate-300">İçerik ve Veri Yönetim Sistemi</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button onclick="resetToDefaults()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white/10 hover:bg-red-600/80 text-slate-200 hover:text-white transition-colors cursor-pointer" title="Tüm verileri fabrika ayarlarına döndür">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>Varsayılana Sıfırla</span>
+                    </button>
+                    <button onclick="returnToSite()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-corporate-navy hover:bg-slate-100 transition-colors shadow-sm cursor-pointer">
+                        <i data-lucide="external-link" class="w-4 h-4 text-corporate-red"></i>
+                        <span>Siteye Dön</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Ana İçerik -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
+            <!-- Sekme Navigasyonu -->
+            <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl shadow-sm border border-slate-200 mb-6">
+                <button onclick="switchAdminTab('general')" id="tab-btn-general" class="admin-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-corporate-navy text-white transition-all cursor-pointer">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>Genel Ayarlar & Proje Bilgileri</span>
+                </button>
+                <button onclick="switchAdminTab('events')" id="tab-btn-events" class="admin-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                    <span>Etkinlik & Duyuru Yönetimi</span>
+                </button>
+                <button onclick="switchAdminTab('team')" id="tab-btn-team" class="admin-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span>Proje Ekibi Yönetimi</span>
+                </button>
+                <button onclick="switchAdminTab('messages')" id="tab-btn-messages" class="admin-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+                    <i data-lucide="inbox" class="w-4 h-4"></i>
+                    <span>Gelen Mesajlar</span>
+                    <span id="msg-badge" class="ml-1 px-2 py-0.5 text-[11px] rounded-full bg-corporate-red text-white">0</span>
+                </button>
+            </div>
+
+            <!-- SEKME 1: GENEL AYARLAR & PROJE BİLGİLERİ -->
+            <div id="admin-tab-general" class="admin-tab-content fade-in">
+                <form onsubmit="saveGeneralSettings(event)" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+                    <div class="border-b border-slate-100 pb-4 flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <h2 class="text-lg font-bold text-corporate-navy">Genel Proje Bilgileri ve İstatistikler</h2>
+                            <p class="text-xs text-slate-500">Burada yaptığınız değişiklikler kaydedildiği anda ana sayfada güncellenir.</p>
+                        </div>
+                        <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-corporate-red hover:bg-red-700 text-white font-semibold text-sm transition-colors shadow-sm cursor-pointer">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span>Değişiklikleri Kaydet</span>
+                        </button>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Üst Menü Proje Kısa Adı</label>
+                            <input type="text" id="edit-nav-short" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Üst Menü Alt Başlık</label>
+                            <input type="text" id="edit-nav-sub" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Proje Kodu / Numarası</label>
+                            <input type="text" id="edit-project-code" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Destek Programı (Örn: TÜBİTAK 4006)</label>
+                            <input type="text" id="edit-program" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Hero Ana Proje Başlığı</label>
+                            <input type="text" id="edit-hero-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Hero Kısa Özet Metni</label>
+                            <textarea id="edit-hero-desc" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Proje Hakkında Detaylı Açıklama</label>
+                            <textarea id="edit-about-text" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- İstatistik Rakamları -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <h3 class="text-sm font-bold text-corporate-navy mb-4">Proje İstatistikleri</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Katılımcı Öğrenci</label>
+                                <input type="text" id="edit-stat-students" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alt Proje / Atölye</label>
+                                <input type="text" id="edit-stat-workshops" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Danışman Öğretmen</label>
+                                <input type="text" id="edit-stat-teachers" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Proje Süresi</label>
+                                <input type="text" id="edit-stat-duration" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kurum & İletişim Bilgileri -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <h3 class="text-sm font-bold text-corporate-navy mb-4">Kurum ve İletişim Bilgileri</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Okul / Kurum Adı</label>
+                                <input type="text" id="edit-school" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">İletişim E-Posta</label>
+                                <input type="email" id="edit-email" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Açık Adres</label>
+                                <input type="text" id="edit-address" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- SEKME 2: ETKİNLİK & DUYURU YÖNETİMİ -->
+            <div id="admin-tab-events" class="admin-tab-content hidden fade-in grid lg:grid-cols-12 gap-6">
+                <!-- Yeni Etkinlik Ekleme Formu -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 h-fit">
+                    <h3 class="text-base font-bold text-corporate-navy mb-4 flex items-center gap-2">
+                        <i data-lucide="plus-circle" class="w-5 h-5 text-corporate-red"></i>
+                        <span>Yeni Etkinlik / Duyuru Ekle</span>
+                    </h3>
+                    <form onsubmit="addNewEvent(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Başlık *</label>
+                            <input type="text" id="new-event-title" required placeholder="Örn: Yapay Zekâ ve Veri Bilimi Atölyesi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tarih *</label>
+                                <input type="date" id="new-event-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori *</label>
+                                <select id="new-event-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                    <option value="Atölye">Atölye</option>
+                                    <option value="Seminer">Seminer</option>
+                                    <option value="Duyuru">Duyuru</option>
+                                    <option value="Saha Çalışması">Saha Çalışması</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Açıklama *</label>
+                            <textarea id="new-event-desc" rows="3" required placeholder="Etkinlik veya duyuru detaylarını yazın..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-corporate-navy hover:bg-blue-900 text-white font-semibold text-sm transition-colors cursor-pointer">
+                            Yayınla
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Mevcut Etkinlikler Listesi -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="text-base font-bold text-corporate-navy mb-4">Yayındaki Etkinlik ve Duyurular</h3>
+                    <div id="admin-events-list" class="space-y-3">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEKME 3: PROJE EKİBİ YÖNETİMİ -->
+            <div id="admin-tab-team" class="admin-tab-content hidden fade-in grid lg:grid-cols-12 gap-6">
+                <!-- Yeni Ekip Üyesi Ekleme Formu -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 h-fit">
+                    <h3 class="text-base font-bold text-corporate-navy mb-4 flex items-center gap-2">
+                        <i data-lucide="user-plus" class="w-5 h-5 text-corporate-red"></i>
+                        <span>Yeni Ekip Üyesi Ekle</span>
+                    </h3>
+                    <form onsubmit="addNewTeamMember(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Ad Soyad *</label>
+                            <input type="text" id="new-member-name" required placeholder="Örn: Dr. Mehmet Kaya" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Projedeki Görevi / Rolü *</label>
+                            <select id="new-member-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                <option value="Proje Yürütücüsü">Proje Yürütücüsü</option>
+                                <option value="Danışman Öğretmen">Danışman Öğretmen</option>
+                                <option value="Öğrenci Temsilcisi">Öğrenci Temsilcisi</option>
+                                <option value="Akademik Danışman">Akademik Danışman</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Branş / Sınıf / Kurum Bilgisi *</label>
+                            <input type="text" id="new-member-dept" required placeholder="Örn: Bilişim Teknolojileri Öğretmeni" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-corporate-navy hover:bg-blue-900 text-white font-semibold text-sm transition-colors cursor-pointer">
+                            Ekibe Ekle
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Mevcut Ekip Listesi -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="text-base font-bold text-corporate-navy mb-4">Mevcut Proje Ekibi</h3>
+                    <div id="admin-team-list" class="space-y-3">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEKME 4: GELEN MESAJLAR -->
+            <div id="admin-tab-messages" class="admin-tab-content hidden fade-in">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex justify-between items-center mb-5">
+                        <div>
+                            <h3 class="text-base font-bold text-corporate-navy">İletişim Formundan Gelen Mesajlar</h3>
+                            <p class="text-xs text-slate-500">Ziyaretçilerin iletişim formu üzerinden gönderdiği tüm mesajlar burada listelenir.</p>
+                        </div>
+                    </div>
+                    <div id="admin-messages-list" class="space-y-4">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobil Varsayılana Sıfırla Butonu -->
+            <div class="sm:hidden mt-6 text-center">
+                <button onclick="resetToDefaults()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-white border border-slate-300 text-slate-600">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>Varsayılan Verilere Sıfırla</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT UYGULAMA MANTIĞI & LOCALSTORAGE VERİ YÖNETİMİ              -->
+    <!-- ===================================================================== -->
+    <script>
+        // Varsayılan Kurumsal Proje Verileri
+        const DEFAULT_DATA = {
+            general: {
+                navShort: "TÜBİTAK 4006 Bilim Fuarı",
+                navSub: "Geleceğin Teknolojileri & Sürdürülebilirlik",
+                projectCode: "Proje No: 124B406",
+                program: "TÜBİTAK 4006 Bilim Fuarları",
+                heroTitle: "Geleceğin Yeşil Teknolojileri ve Yapay Zekâ Uygulamaları",
+                heroDesc: "Öğrencilerimizin bilimsel araştırma süreçlerini deneyimlemelerini, yenilikçi çözümler üretmelerini ve STEM alanlarında yetkinlik kazanmalarını hedefleyen TÜBİTAK destekli okul projemize hoş geldiniz.",
+                aboutText: "Projemiz, Millî Eğitim Bakanlığı'na bağlı okullarımızda öğrenim gören öğrencilerin günlük yaşam problemlerine bilimsel yöntemlerle çözüm üretmelerini teşvik etmek amacıyla TÜBİTAK desteğiyle hayata geçirilmiştir. Öğrencilerimiz danışman öğretmenleri rehberliğinde hipotez kurma, veri toplama, prototip geliştirme ve bilimsel raporlama aşamalarını bizzat deneyimlemektedir.",
+                statStudents: "120",
+                statWorkshops: "18",
+                statTeachers: "14",
+                statDuration: "6 Ay",
+                school: "Atatürk Fen ve Teknoloji Lisesi",
+                email: "tubitak4006@meb.k12.tr",
+                address: "Meram Eğitim Kampüsü, Bilim Sokak No: 42, Konya"
+            },
+            events: [
+                {
+                    id: 101,
+                    title: "TÜBİTAK Bilim Fuarı Açılış Töreni ve Sergi",
+                    date: "2026-05-15",
+                    category: "Duyuru",
+                    desc: "Öğrencilerimizin 6 ay boyunca hazırladığı 18 özgün alt projenin sergileneceği bilim fuarımıza tüm velilerimiz, öğrencilerimiz ve halkımız davetlidir."
+                },
+                {
+                    id: 102,
+                    title: "Yapay Zekâ ve Görüntü İşleme Uygulamaları Atölyesi",
+                    date: "2026-03-22",
+                    category: "Atölye",
+                    desc: "Proje ekibindeki öğrencilerimizle Python ve açık kaynaklı görüntü işleme kütüphaneleri kullanılarak tarımsal hastalık tespiti üzerine uygulamalı atölye çalışması gerçekleştirildi."
+                },
+                {
+                    id: 103,
+                    title: "Akademik Araştırma Yöntemleri ve Bilimsel Etik Semineri",
+                    date: "2026-02-10",
+                    category: "Seminer",
+                    desc: "Üniversite iş birliği kapsamında davet edilen akademisyenlerimiz tarafından öğrencilerimize literatür taraması ve bilimsel rapor yazımı eğitimi verildi."
+                },
+                {
+                    id: 104,
+                    title: "Yenilenebilir Enerji ve Su Verimliliği Saha İncelemesi",
+                    date: "2026-04-04",
+                    category: "Saha Çalışması",
+                    desc: "Çevre teknolojileri alt proje grubumuz yerel güneş enerjisi santrali ve su arıtma tesisinde teknik gözlem ve veri toplama çalışması yaptı."
+                }
+            ],
+            team: [
+                {
+                    id: 201,
+                    name: "Dr. Ahmet Karahan",
+                    role: "Proje Yürütücüsü",
+                    dept: "Fizik Öğretmeni / Bilim Kurulu Üyesi"
+                },
+                {
+                    id: 202,
+                    name: "Zeynep Yılmaz",
+                    role: "Danışman Öğretmen",
+                    dept: "Bilişim Teknolojileri ve Yazılım"
+                },
+                {
+                    id: 203,
+                    name: "Mustafa Demir",
+                    role: "Danışman Öğretmen",
+                    dept: "Biyoloji ve Çevre Bilimleri"
+                },
+                {
+                    id: 204,
+                    name: "Elif Naz Öztürk",
+                    role: "Öğrenci Temsilcisi",
+                    dept: "11-A Sınıfı / Yapay Zekâ Ekip Lideri"
+                }
+            ],
+            messages: [
+                {
+                    id: 301,
+                    name: "Selim Aydın",
+                    email: "selim.aydin@ornek.edu.tr",
+                    subject: "Okul Ziyareti Talebi",
+                    content: "Merhaba, komşu ilçedeki ortaokulumuzun 8. sınıf öğrencileriyle bilim fuarınızı ziyaret etmek istiyoruz. Uygun saat aralıklarını paylaşabilir misiniz?",
+                    date: "10.12.2026 10:30"
+                }
+            ]
+        };
+
+        const STORAGE_KEY = "tubitak_meb_portal_v1";
+        let appData = loadData();
+        let currentEventFilter = "Tümü";
+
+        // LocalStorage'dan veri yükleme
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error("Veri okuma hatası:", e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        // LocalStorage'a veri kaydetme
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                showToast("Veri kaydedilirken bir hata oluştu.", "error");
+            }
+        }
+
+        // Bildirim (Toast) Gösterici
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const bgColor = type === "success" ? "bg-corporate-navy border-blue-800" : "bg-corporate-red border-red-800";
+            const iconName = type === "success" ? "check-circle" : "alert-circle";
+
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg border flex items-center gap-3 text-sm font-medium pointer-events-auto fade-in max-w-sm`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-5 h-5 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(10px)";
+                toast.style.transition = "all 0.3s ease";
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Tarih Formatlama (YYYY-MM-DD -> GG.AA.YYYY)
+        function formatDateTR(dateStr) {
+            if (!dateStr) return "";
+            const parts = dateStr.split("-");
+            if (parts.length === 3) {
+                return `${parts[2]}.${parts[1]}.${parts[0]}`;
+            }
+            return dateStr;
+        }
+
+        // Kategori Rozet Renkleri
+        function getCategoryBadgeClass(cat) {
+            switch (cat) {
+                case "Atölye": return "bg-blue-50 text-blue-700 border-blue-200";
+                case "Seminer": return "bg-purple-50 text-purple-700 border-purple-200";
+                case "Duyuru": return "bg-red-50 text-corporate-red border-red-200";
+                case "Saha Çalışması": return "bg-emerald-50 text-emerald-700 border-emerald-200";
+                default: return "bg-slate-100 text-slate-700 border-slate-200";
+            }
+        }
+
+        // Ana Sayfayı Verilerle Güncelleme
+        function renderPublicSite() {
+            const g = appData.general;
+            document.getElementById("top-school-name").textContent = g.school;
+            document.getElementById("top-project-code").textContent = g.projectCode;
+            document.getElementById("nav-project-short").textContent = g.navShort;
+            document.getElementById("nav-project-sub").textContent = g.navSub;
+            document.getElementById("hero-title").textContent = g.heroTitle;
+            document.getElementById("hero-description").textContent = g.heroDesc;
+            document.getElementById("card-program").textContent = g.program;
+            document.getElementById("card-school").textContent = g.school;
+            document.getElementById("about-text").textContent = g.aboutText;
+
+            document.getElementById("stat-students").textContent = g.statStudents;
+            document.getElementById("stat-workshops").textContent = g.statWorkshops;
+            document.getElementById("stat-teachers").textContent = g.statTeachers;
+            document.getElementById("stat-duration").textContent = g.statDuration;
+
+            document.getElementById("contact-school").textContent = g.school;
+            document.getElementById("contact-address").textContent = g.address;
+            document.getElementById("contact-email").textContent = g.email;
+            document.getElementById("footer-project-name").textContent = `${g.navShort} - MEB Proje Portalı`;
+
+            renderEventsGrid();
+            renderTeamGrid();
+            lucide.createIcons();
+        }
+
+        // Etkinlikleri Ana Sayfada Render Etme
+        function renderEventsGrid() {
+            const grid = document.getElementById("events-grid");
+            const filtered = currentEventFilter === "Tümü"
+                ? appData.events
+                : appData.events.filter(e => e.category === currentEventFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <p class="text-slate-500 text-sm">Bu kategoride henüz yayınlanmış bir etkinlik veya duyuru bulunmuyor.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(ev => `
+                <article class="bg-slate-50/70 hover:bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold border ${getCategoryBadgeClass(ev.category)}">
+                                ${ev.category}
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                ${formatDateTR(ev.date)}
+                            </span>
+                        </div>
+                        <h3 class="font-bold text-corporate-navy text-lg leading-snug mb-2.5">${ev.title}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">${ev.desc}</p>
+                    </div>
+                </article>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        // Kategori Filtreleme
+        function filterEvents(category) {
+            currentEventFilter = category;
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                if (btn.textContent.trim() === category) {
+                    btn.className = "filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-corporate-navy text-white transition-colors";
+                } else {
+                    btn.className = "filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors";
+                }
+            });
+            renderEventsGrid();
+        }
+
+        // Ekip Üyelerini Ana Sayfada Render Etme
+        function renderTeamGrid() {
+            const grid = document.getElementById("team-grid");
+            if (appData.team.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-center text-slate-500 text-sm">Henüz ekip üyesi eklenmemiş.</p>`;
+                return;
+            }
+
+            grid.innerHTML = appData.team.map(member => {
+                const initials = member.name.split(" ").map(n => n[0]).slice(0, 2).join("").toUpperCase();
+                const isLead = member.role === "Proje Yürütücüsü";
+                return `
+                    <div class="bg-white rounded-2xl p-6 border ${isLead ? 'border-corporate-navy/30 ring-1 ring-corporate-navy/10' : 'border-slate-200'} shadow-sm hover:shadow-md transition-all text-center flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-2xl ${isLead ? 'bg-corporate-navy text-white' : 'bg-slate-100 text-corporate-navy'} font-bold text-lg flex items-center justify-center mb-4 shadow-sm">
+                            ${initials}
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isLead ? 'bg-red-50 text-corporate-red' : 'bg-blue-50 text-corporate-navy'} mb-2">
+                            ${member.role}
+                        </span>
+                        <h3 class="font-bold text-corporate-navy text-base">${member.name}</h3>
+                        <p class="text-xs text-slate-500 mt-1">${member.dept}</p>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Mobil Menü Aç/Kapat
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        // İletişim Formu Gönderimi
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const now = new Date();
+            const formattedNow = now.toLocaleDateString("tr-TR") + " " + now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+
+            const newMsg = {
+                id: Date.now(),
+                name: document.getElementById("msg-name").value.trim(),
+                email: document.getElementById("msg-email").value.trim(),
+                subject: document.getElementById("msg-subject").value.trim(),
+                content: document.getElementById("msg-content").value.trim(),
+                date: formattedNow
+            };
+
+            appData.messages.unshift(newMsg);
+            saveData();
+            e.target.reset();
+            showToast("Mesajınız proje yürütücü ekibine başarıyla iletildi.");
+        }
+
+        // =====================================================================
+        // YÖNETİM PANELİ (ADMIN) FONKSİYONLARI
+        // =====================================================================
+        function openAdminPortal() {
+            document.getElementById("admin-login-modal").classList.remove("hidden");
+            document.getElementById("login-error").classList.add("hidden");
+            document.getElementById("admin-password-input").value = "";
+        }
+
+        function closeLoginModal() {
+            document.getElementById("admin-login-modal").classList.add("hidden");
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById("admin-password-input").value;
+            if (pass === "admin123") {
+                enterAdminDashboard();
+            } else {
+                document.getElementById("login-error").classList.remove("hidden");
+            }
+        }
+
+        function quickDemoLogin() {
+            enterAdminDashboard();
+        }
+
+        function enterAdminDashboard() {
+            closeLoginModal();
+            document.getElementById("public-view").classList.add("hidden");
+            document.getElementById("admin-dashboard-view").classList.remove("hidden");
+            populateAdminForms();
+            window.scrollTo(0, 0);
+            showToast("Yönetim paneline giriş yapıldı.");
+        }
+
+        function returnToSite() {
+            document.getElementById("admin-dashboard-view").classList.add("hidden");
+            document.getElementById("public-view").classList.remove("hidden");
+            renderPublicSite();
+            window.scrollTo(0, 0);
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll(".admin-tab-content").forEach(el => el.classList.add("hidden"));
+            document.getElementById(`admin-tab-${tabName}`).classList.remove("hidden");
+
+            document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+                btn.className = "admin-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer";
+            });
+            document.getElementById(`tab-btn-${tabName}`).className = "admin-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-corporate-navy text-white transition-all cursor-pointer";
+        }
+
+        function populateAdminForms() {
+            const g = appData.general;
+            document.getElementById("edit-nav-short").value = g.navShort;
+            document.getElementById("edit-nav-sub").value = g.navSub;
+            document.getElementById("edit-project-code").value = g.projectCode;
+            document.getElementById("edit-program").value = g.program;
+            document.getElementById("edit-hero-title").value = g.heroTitle;
+            document.getElementById("edit-hero-desc").value = g.heroDesc;
+            document.getElementById("edit-about-text").value = g.aboutText;
+            document.getElementById("edit-stat-students").value = g.statStudents;
+            document.getElementById("edit-stat-workshops").value = g.statWorkshops;
+            document.getElementById("edit-stat-teachers").value = g.statTeachers;
+            document.getElementById("edit-stat-duration").value = g.statDuration;
+            document.getElementById("edit-school").value = g.school;
+            document.getElementById("edit-email").value = g.email;
+            document.getElementById("edit-address").value = g.address;
+
+            renderAdminEventsList();
+            renderAdminTeamList();
+            renderAdminMessagesList();
+        }
+
+        // Genel Ayarları Kaydet
+        function saveGeneralSettings(e) {
+            e.preventDefault();
+            appData.general = {
+                navShort: document.getElementById("edit-nav-short").value.trim(),
+                navSub: document.getElementById("edit-nav-sub").value.trim(),
+                projectCode: document.getElementById("edit-project-code").value.trim(),
+                program: document.getElementById("edit-program").value.trim(),
+                heroTitle: document.getElementById("edit-hero-title").value.trim(),
+                heroDesc: document.getElementById("edit-hero-desc").value.trim(),
+                aboutText: document.getElementById("edit-about-text").value.trim(),
+                statStudents: document.getElementById("edit-stat-students").value.trim(),
+                statWorkshops: document.getElementById("edit-stat-workshops").value.trim(),
+                statTeachers: document.getElementById("edit-stat-teachers").value.trim(),
+                statDuration: document.getElementById("edit-stat-duration").value.trim(),
+                school: document.getElementById("edit-school").value.trim(),
+                email: document.getElementById("edit-email").value.trim(),
+                address: document.getElementById("edit-address").value.trim()
+            };
+            saveData();
+            renderPublicSite();
+            showToast("Genel proje bilgileri başarıyla güncellendi.");
+        }
+
+        // Admin: Etkinlik Listesi & Ekleme/Silme
+        function renderAdminEventsList() {
+            const container = document.getElementById("admin-events-list");
+            if (appData.events.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">Kayıtlı etkinlik veya duyuru bulunmuyor.</p>`;
+                return;
+            }
+            container.innerHTML = appData.events.map(ev => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getCategoryBadgeClass(ev.category)}">${ev.category}</span>
+                            <span class="text-xs text-slate-500">${formatDateTR(ev.date)}</span>
+                        </div>
+                        <h4 class="font-bold text-corporate-navy text-sm">${ev.title}</h4>
+                        <p class="text-xs text-slate-600 line-clamp-2">${ev.desc}</p>
+                    </div>
+                    <button onclick="deleteEvent(${ev.id})" class="p-2 rounded-lg text-slate-400 hover:text-corporate-red hover:bg-red-50 transition-colors shrink-0 cursor-pointer" title="Sil">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        function addNewEvent(e) {
+            e.preventDefault();
+            const newEv = {
+                id: Date.now(),
+                title: document.getElementById("new-event-title").value.trim(),
+                date: document.getElementById("new-event-date").value,
+                category: document.getElementById("new-event-category").value,
+                desc: document.getElementById("new-event-desc").value.trim()
+            };
+            appData.events.unshift(newEv);
+            saveData();
+            e.target.reset();
+            renderAdminEventsList();
+            renderPublicSite();
+            showToast("Yeni etkinlik/duyuru başarıyla yayınlandı.");
+        }
+
+        function deleteEvent(id) {
+            appData.events = appData.events.filter(e => e.id !== id);
+            saveData();
+            renderAdminEventsList();
+            renderPublicSite();
+            showToast("Etkinlik silindi.", "error");
+        }
+
+        // Admin: Ekip Listesi & Ekleme/Silme
+        function renderAdminTeamList() {
+            const container = document.getElementById("admin-team-list");
+            if (appData.team.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">Kayıtlı ekip üyesi bulunmuyor.</p>`;
+                return;
+            }
+            container.innerHTML = appData.team.map(m => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-bold text-corporate-navy text-sm">${m.name}</h4>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-corporate-navy">${m.role}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-0.5">${m.dept}</p>
+                    </div>
+                    <button onclick="deleteTeamMember(${m.id})" class="p-2 rounded-lg text-slate-400 hover:text-corporate-red hover:bg-red-50 transition-colors shrink-0 cursor-pointer" title="Ekipten Çıkar">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        function addNewTeamMember(e) {
+            e.preventDefault();
+            const newMember = {
+                id: Date.now(),
+                name: document.getElementById("new-member-name").value.trim(),
+                role: document.getElementById("new-member-role").value,
+                dept: document.getElementById("new-member-dept").value.trim()
+            };
+            appData.team.push(newMember);
+            saveData();
+            e.target.reset();
+            renderAdminTeamList();
+            renderPublicSite();
+            showToast("Yeni üye proje ekibine eklendi.");
+        }
+
+        function deleteTeamMember(id) {
+            appData.team = appData.team.filter(m => m.id !== id);
+            saveData();
+            renderAdminTeamList();
+            renderPublicSite();
+            showToast("Üye proje ekibinden çıkarıldı.", "error");
+        }
+
+        // Admin: Gelen Mesajlar Listesi
+        function renderAdminMessagesList() {
+            const container = document.getElementById("admin-messages-list");
+            const badge = document.getElementById("msg-badge");
+            badge.textContent = appData.messages.length;
+
+            if (appData.messages.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+                        <p class="text-sm text-slate-500">Henüz gelen mesaj bulunmuyor.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = appData.messages.map(msg => `
+                <div class="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                    <div class="flex flex-wrap justify-between items-start gap-2">
+                        <div>
+                            <span class="font-bold text-corporate-navy text-sm">${msg.subject}</span>
+                            <div class="text-xs text-slate-500 mt-0.5">
+                                Gönderen: <strong class="text-slate-700">${msg.name}</strong> (${msg.email})
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs text-slate-400">${msg.date}</span>
+                            <button onclick="deleteMessage(${msg.id})" class="p-1.5 rounded-lg text-slate-400 hover:text-corporate-red hover:bg-red-50 transition-colors cursor-pointer" title="Mesajı Sil">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-700 bg-white p-3.5 rounded-lg border border-slate-200/80 leading-relaxed">
+                        ${msg.content}
+                    </p>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        function deleteMessage(id) {
+            appData.messages = appData.messages.filter(m => m.id !== id);
+            saveData();
+            renderAdminMessagesList();
+            showToast("Mesaj silindi.", "error");
+        }
+
+        // Varsayılan Verilere Sıfırlama
+        function resetToDefaults() {
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveData();
+            populateAdminForms();
+            renderPublicSite();
+            showToast("Tüm site verileri varsayılan kurumsal ayarlara sıfırlandı.");
+        }
+
+        // Sayfa Yüklendiğinde Başlat
+        window.addEventListener("DOMContentLoaded", () => {
+            renderPublicSite();
+            // Bugünün tarihini etkinlik formuna varsayılan ata
+            const todayStr = new Date().toISOString().split("T")[0];
+            const dateInput = document.getElementById("new-event-date");
+            if (dateInput) dateInput.value = todayStr;
+        });
+    </script>
+</body>
+</html>
